@@ -76,6 +76,27 @@ Run all automated tests:
 mvn test
 ```
 
+Run linting:
+
+```bash
+mvn -DskipTests checkstyle:check
+```
+
+Run the full local verification used by CI:
+
+```bash
+mvn verify
+```
+
+## GitHub Actions
+
+The CI workflow is defined in `.github/workflows/ci.yml`.
+
+It runs on pushes and pull requests to `main`:
+
+- unit tests with `mvn -B test`
+- linting with `mvn -B -DskipTests checkstyle:check`
+
 ## Docker
 
 Prerequisites:
